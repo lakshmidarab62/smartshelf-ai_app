@@ -12,8 +12,13 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const { signIn } = useAuth()
+  const { signIn, signOut, user } = useAuth()
   const navigate = useNavigate()
+
+  const handleSignOut = async () => {
+    await signOut()
+    toast.success('Signed out. Sign in with another account.')
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -57,6 +62,19 @@ export default function Login() {
               Demo mode: use any email & password (e.g. demo@test.com / 123456)
             </p>
           )}
+          {user && (
+            <div className="mt-3 rounded-lg bg-purple-500/10 px-3 py-3 text-xs text-purple-200">
+              <p className="mb-2">Signed in as {user.email}</p>
+              <div className="flex flex-wrap gap-2 justify-center">
+                <Button type="button" size="sm" variant="secondary" onClick={() => navigate('/dashboard')}>
+                  Dashboard
+                </Button>
+                <Button type="button" size="sm" variant="ghost" onClick={handleSignOut}>
+                  Sign out
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -85,6 +103,10 @@ export default function Login() {
           Don&apos;t have an account?{' '}
           <Link to="/signup" className="font-medium text-purple-400 hover:text-purple-300">
             Create one
+          </Link>
+          <span className="mx-2">·</span>
+          <Link to="/" className="font-medium text-purple-400 hover:text-purple-300">
+            Home
           </Link>
         </p>
       </motion.div>

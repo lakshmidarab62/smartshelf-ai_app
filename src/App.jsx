@@ -11,7 +11,7 @@ import Inventory from './pages/Inventory'
 import Analytics from './pages/Analytics'
 
 function PublicOnly({ children }) {
-  const { user, loading } = useAuth()
+  const { loading } = useAuth()
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#0F0F1A]">
@@ -19,7 +19,6 @@ function PublicOnly({ children }) {
       </div>
     )
   }
-  if (user) return <Navigate to="/dashboard" replace />
   return children
 }
 

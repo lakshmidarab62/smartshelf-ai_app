@@ -1,4 +1,4 @@
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   Sparkles,
@@ -35,7 +35,7 @@ const features = [
 ]
 
 export default function Landing() {
-  const { user, loading } = useAuth()
+  const { user, loading, signOut } = useAuth()
 
   if (loading) {
     return (
@@ -44,8 +44,6 @@ export default function Landing() {
       </div>
     )
   }
-
-  if (user) return <Navigate to="/dashboard" replace />
 
   return (
     <div className="min-h-screen bg-[#0F0F1A] overflow-hidden">
@@ -61,13 +59,29 @@ export default function Landing() {
           </div>
           <span className="text-xl font-bold text-white">SmartShelf AI</span>
         </div>
-        <div className="flex gap-3">
-          <Link to="/login">
-            <Button variant="ghost">Sign In</Button>
-          </Link>
-          <Link to="/signup">
-            <Button icon={ArrowRight}>Get Started</Button>
-          </Link>
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          {user ? (
+            <>
+              <span className="hidden text-sm text-slate-400 sm:inline">
+                {user.email}
+              </span>
+              <Link to="/dashboard">
+                <Button variant="secondary">Dashboard</Button>
+              </Link>
+              <Button variant="ghost" onClick={signOut}>
+                Sign Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">
+                <Button variant="ghost">Sign In</Button>
+              </Link>
+              <Link to="/signup">
+                <Button icon={ArrowRight}>Sign Up</Button>
+              </Link>
+            </>
+          )}
         </div>
       </nav>
 
