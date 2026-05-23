@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Sidebar from './Sidebar'
 import Navbar from './Navbar'
 import DemoBanner from './DemoBanner'
+import InstallPWA from './InstallPWA'
 import { useProducts } from '../../hooks/useProducts'
 import { useNotifications } from '../../hooks/useNotifications'
 
@@ -29,6 +30,7 @@ export default function AppLayout() {
         />
         <main className="flex-1 overflow-auto p-4 lg:p-6">
           <DemoBanner />
+          <InstallPWA />
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}

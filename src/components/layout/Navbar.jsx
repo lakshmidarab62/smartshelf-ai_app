@@ -37,14 +37,21 @@ export default function Navbar({
         )}
 
         <div className="ml-auto flex items-center gap-2">
-          {notificationPermission !== 'granted' && onEnableNotifications && (
+          {onEnableNotifications && (
             <Button
-              variant="secondary"
+              variant={notificationPermission === 'granted' ? 'ghost' : 'secondary'}
               size="sm"
               icon={Bell}
               onClick={onEnableNotifications}
+              title={
+                notificationPermission === 'granted'
+                  ? 'Notifications enabled'
+                  : 'Enable expiry & low stock alerts'
+              }
             >
-              <span className="hidden sm:inline">Alerts</span>
+              <span className="hidden sm:inline">
+                {notificationPermission === 'granted' ? 'Alerts on' : 'Enable Alerts'}
+              </span>
             </Button>
           )}
           <div className="hidden text-right sm:block">

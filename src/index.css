@@ -77,3 +77,26 @@ body {
 .recharts-cartesian-grid-vertical line {
   stroke: rgba(139, 92, 246, 0.1) !important;
 }
+
+/* Fix date input visibility on dark theme (Chrome / Edge) */
+input[type="date"].date-input,
+input[type="date"] {
+  color-scheme: dark;
+  color: #f8fafc;
+  min-height: 44px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+  opacity: 1;
+}
+
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: #f8fafc;
+}

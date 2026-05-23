@@ -15,6 +15,11 @@ import { ProductCardSkeleton } from '../components/ui/Skeleton'
 import { CATEGORIES } from '../utils/constants'
 import { sortByExpiry } from '../utils/expiry'
 import { getProductSuggestions } from '../services/geminiService'
+import {
+  getProductAlertMessages,
+  notifyProductImmediately,
+  getNotificationPermission,
+} from '../services/notificationService'
 
 export default function Inventory() {
   const { search = '' } = useOutletContext() || {}
@@ -62,12 +67,36 @@ export default function Inventory() {
   const handleSubmit = async (form) => {
     setSaving(true)
     try {
+      let saved
       if (editing) {
-        await editProduct(editing.id, form)
+        saved = await editProduct(editing.id, form)
         toast.success('Product updated!')
       } else {
-        await addProduct(form)
+        saved = await addProduct(form)
         toast.success('Product added!')
+      }
+
+      const alerts = getProductAlertMessages(saved)
+      if (alerts.length > 0) {
+        alerts.forEach((msg) => toast(msg, { duration: 5000 }))
+      } else {
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+        const exp = new Date(saved.expiry_date)
+        exp.setHours(0, 0, 0, 0)
+        const days = Math.ceil((exp - today) / (1000 * 60 * 60 * 24))
+        if (days > 1 && days !== 10 && days !== 3) {
+          toast(`Alerts will notify at 10, 3 & 1 day(s) before expiry (currently ${days} days left)`, {
+            duration: 5000,
+          })
+        }
+      }
+
+      notifyProductImmediately(saved)
+      if (getNotificationPermission() !== 'granted') {
+        toast('Enable Alerts + Install app on home screen for background notifications', {
+          duration: 6000,
+        })
       }
       setModalOpen(false)
       setEditing(null)

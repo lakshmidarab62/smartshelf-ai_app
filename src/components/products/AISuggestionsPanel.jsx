@@ -42,7 +42,11 @@ export default function AISuggestionsPanel({ product, suggestions, loading }) {
       <div className="flex items-center gap-2">
         <Sparkles className="h-5 w-5 text-purple-400" />
         <h3 className="font-semibold text-white">AI Tips for {product?.product_name}</h3>
-        {suggestions.fromAI && <Badge variant="purple">Gemini AI</Badge>}
+        {suggestions.fromAI ? (
+          <Badge variant="purple">Gemini AI</Badge>
+        ) : (
+          <Badge variant="neutral">Smart tips</Badge>
+        )}
       </div>
 
       <GlassCard className="space-y-5 !p-4">

@@ -14,7 +14,7 @@ export const EXPIRY_THRESHOLDS = {
   warning: 10,
 }
 
-export const NOTIFICATION_DAYS = [10, 5, 1]
+export const NOTIFICATION_DAYS = [10, 3, 1]
 
 export const NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },

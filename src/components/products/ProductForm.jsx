@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Input from '../ui/Input'
 import Select from '../ui/Select'
 import Button from '../ui/Button'
+import DateInput from '../ui/DateInput'
 import { CATEGORIES } from '../../utils/constants'
+import { formatDateForInput, isValidDateInput } from '../../utils/dateFormat'
 
 const empty = {
   product_name: '',
@@ -11,14 +13,30 @@ const empty = {
   expiry_date: '',
 }
 
+function toFormState(initial) {
+  if (!initial) return { ...empty }
+  return {
+    product_name: initial.product_name || '',
+    category: initial.category || CATEGORIES[0],
+    quantity: initial.quantity ?? 1,
+    expiry_date: formatDateForInput(initial.expiry_date),
+  }
+}
+
 export default function ProductForm({ initial, onSubmit, onCancel, loading }) {
-  const [form, setForm] = useState(initial || empty)
+  const [form, setForm] = useState(() => toFormState(initial))
   const [errors, setErrors] = useState({})
+
+  useEffect(() => {
+    setForm(toFormState(initial))
+    setErrors({})
+  }, [initial])
 
   const validate = () => {
     const e = {}
     if (!form.product_name.trim()) e.product_name = 'Product name is required'
     if (!form.expiry_date) e.expiry_date = 'Expiry date is required'
+    else if (!isValidDateInput(form.expiry_date)) e.expiry_date = 'Use a valid date (YYYY-MM-DD)'
     if (form.quantity < 0) e.quantity = 'Quantity must be 0 or more'
     setErrors(e)
     return Object.keys(e).length === 0
@@ -58,11 +76,10 @@ export default function ProductForm({ initial, onSubmit, onCancel, loading }) {
         onChange={(e) => setForm({ ...form, quantity: e.target.value })}
         error={errors.quantity}
       />
-      <Input
+      <DateInput
         label="Expiry Date"
-        type="date"
         value={form.expiry_date}
-        onChange={(e) => setForm({ ...form, expiry_date: e.target.value })}
+        onChange={(expiry_date) => setForm({ ...form, expiry_date })}
         error={errors.expiry_date}
       />
       <div className="flex gap-3 pt-2">
